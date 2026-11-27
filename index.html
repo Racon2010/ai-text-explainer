@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How AI analyses the text?</title>
+<meta name="description" content="AI operates through transformers. See how text is turned into tokens, vectors and results on a diagram similar to a real Transformer architecture.">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<h1>How AI analyses the text?</h1>
+<p>AI operates through transformers. Transformers are deep learning neural networks. They are used to transform different data (media, text, audio) and turn them in values that models can operate with. Let’s see how its done on a diagram similar to real Transformer Architecture.</p>
+<form id="f"><input id="w" aria-label="Word to explore" placeholder="type a word" maxlength="120" autocomplete="off"><button class="go" type="submit">Go</button></form>
+<p class="sub" id="st" role="status" style="margin:12px 0 0"></p>
+<div class="prog" id="pg" aria-hidden="true"><i></i><i></i><i></i></div>
+</header>
+<main id="stage">
+<svg id="wires" aria-hidden="true"></svg>
+<svg id="dots" aria-hidden="true"></svg>
+<section class="lv" id="L1">
+<div class="hd"><span class="tag">Input</span><span class="sub">What the AI receives</span></div>
+<div class="row" id="r1"></div>
+</section>
+<div class="gap" id="g1">
+<div class="p c1"><div class="fl" id="a1"></div></div>
+<div class="p c2"><div class="fl" id="a2"></div></div>
+<div class="p c3"><div class="fl" id="a3"></div></div>
+<div class="xg" id="x1">
+<div class="p x xc" data-g="1.b" data-s="0"><div class="st"><span class="sv" id="w0"></span><span class="ar">→</span></div></div>
+<div class="p x xc" data-g="1.b" data-s="1"><div class="st"><span class="sv" id="w1"></span><button class="clk" type="button" data-n="2"><span class="cl">click</span><span class="ca">→</span></button></div><div class="fl" id="s1"></div></div>
+<div class="p x xc" data-g="1.b" data-s="2"><div class="st"><span class="sv" id="w2"></span><button class="clk" type="button" data-n="3"><span class="cl">click</span><span class="ca">→</span></button></div><div class="fl" id="s2"></div></div>
+<div class="p x xc" data-g="1.b" data-s="3"><div class="st"><span class="sv" id="w3"></span><button class="clk" type="button" data-n="4"><span class="cl">click</span><span class="ca">→</span></button></div></div>
+<div class="p x xc" data-g="1.b" data-s="4"><div class="st"><span class="sv" id="w4"></span></div><div class="fl" id="s4"></div></div>
+<div class="p x xb" data-g="1.1"><button class="orange ob" data-next="1.2" type="button">so what tokens actually mean</button></div>
+<div class="br"></div>
+<div class="p x xf" data-g="1.2" data-f="1"><div class="fl" id="f1"></div></div>
+<div class="p x xf" data-g="1.2" data-f="2" data-ar="1"><div class="fl">For AI two variables aren’t enough, with data on enough variables, it’s possible to describe anything</div></div>
+<div class="p x xf" data-g="1.2" data-f="3" data-ar="1"><div class="fl" id="f3"></div></div>
+<div class="p x xf" data-g="1.2" data-f="4" data-ar="1"><div class="fl" id="f4"></div></div>
+<div class="br fb"></div>
+<div class="p x xf" data-g="1.2" data-f="5" data-ar="1"><div class="fl" id="f5"></div></div>
+<div class="p x xf xgr" data-g="1.2" data-f="6" data-ar="1"><div class="fl" id="gx"></div></div>
+<div class="p x xf" data-g="1.2" data-f="7" data-ar="1"><div class="fl">Close distance = similar by meaning<br><br>Large distance = different</div></div>
+<div class="p x xf" data-g="1.2" data-f="8"><div class="fl">Close vectors form clusters, and clusters mean words with similar meaning</div></div>
+<div class="p x xb" data-g="1.2"><button class="orange ob" data-next="1.3" type="button">and how do these vectors look like?</button></div>
+<div class="p x" data-g="1.3"><div class="fl">The example above uses 2d space, so the vector looks like <b>[v1, v2]</b> where v = value.<br>But most commonly models use <b>768D</b> space to make vectors.</div></div>
+<div class="p x xs" data-g="1.3"><div class="fl"><pre style="margin:0;font:600 15px ui-monospace,Menlo,monospace">(−。−#)
+&nbsp;_|&nbsp;&nbsp;|_</pre><div class="mtc">768 dimensions…</div></div></div>
+<div class="p x" data-g="1.3"><div class="fl" id="t3"></div></div>
+<div class="p x" data-g="1.3"><div class="fl">Each value in the vector is not actually a point, but how this vector relates to another vector, captured in 768 dimension space.</div></div>
+<div class="p x" data-g="1.3"><div class="fl">AI doesn’t need to know the meaning of the word as long as it knows how this word relates to other words.</div></div>
+</div>
+</div>
+<section class="lv" id="L2">
+<div class="hd"><span class="tag">Functions</span><span class="sub">Transforming the word in relation to other vectors</span></div>
+<div style="position:relative"><span class="emb">embedding space</span><div class="row three" id="r2"></div></div>
+</section>
+<div class="gap" id="g2">
+<div class="p c1"><div class="fl" id="b1"></div></div>
+<div class="p c3"><div class="fl" id="b2"></div></div>
+<div class="xg" id="x2">
+<div class="p x" data-g="2.1"><div class="fl">All of the vectors are related in the embedding space. Embedding space is basically where vectors live.</div></div>
+<div class="p x" data-g="2.1"><div class="fl"><b>1.</b> To calculate the distance the model uses <b>cosine distance</b> or <b>cosine similarity</b> functions.</div></div>
+<div class="p x" data-g="2.1"><div class="fl"><b>2.</b> <b>Cosine similarity</b> and <b>cosine distance</b> measure how aligned two vectors are, providing the value of their relationship to each other.</div></div>
+<div class="p x x3" data-g="2.1"><div class="fl"><b>Try it:</b> drag the arrow tips<canvas id="cv1" class="v3" width="600" height="460"></canvas><div class="mtc" id="co1"></div></div></div>
+<div class="p x" data-g="2.1"><div class="fl">Large positive value = the connection between different words is strong. Smaller or negative values = weak connection.</div></div>
+<div class="p x xb" data-g="2.1"><button class="orange ob" data-next="2.2" type="button">based on that, how does the model guess?</button></div>
+<div class="p x" data-g="2.2"><div class="fl">Each alignment score is a weight. So, lets think of the vector as a set of weights.<div class="mw"><div><span>0.7</span><i style="--w:70%"></i></div><div><span>−0.9</span><i class="ng" style="--w:90%;--d:1.2s"></i></div><div><span>−1</span><i class="ng" style="--w:100%;--d:1.8s"></i></div></div><div class="mtc">alignment score = weight</div></div></div>
+<div class="p x" data-g="2.2"><div class="fl">Each weight is scaled to 0–1, creating <b>attention weights</b>. An attention weight shows the influence between specific input elements, which allows to gather context.<svg class="at" viewBox="0 -6 220 120" aria-hidden="true"><path pathLength="1" d="M36 40Q110 -14 184 40" stroke-width="4.5"/><path pathLength="1" style="--d:1.4s" d="M36 70Q110 124 184 70" stroke-width="1.5"/><text x="110" y="3" text-anchor="middle">0.8</text><text x="110" y="113" text-anchor="middle">0.1</text><text x="20" y="60" text-anchor="middle">The</text><text x="200" y="60" text-anchor="middle">cat</text></svg></div></div>
+<div class="p x" data-g="2.2"><div class="fl">When the weights are inputted, the model tries to guess the correct token based on it.<br>If it’s wrong, the <b>loss function</b> enters.<div class="kg"><span class="chip" style="--d:.5s">King</span><b style="--d:.9s">→</b><span class="ai" style="--d:1.3s">AI</span><b style="--d:1.7s">→</b><span class="chip bad" style="--d:2.1s">bark ✗</span></div></div></div>
+<div class="p x" data-g="2.2"><div class="fl" id="t4"></div></div>
+<div class="p x" data-g="2.2"><div class="fl">Or, a sentence of three words is given. According to the tokens of the words, their vectors and weights, the model tries to guess <b>the middle word</b>.<div class="kg"><span class="chip" style="--d:.5s">the</span><span class="chip" style="--d:1s;--hu:30">?</span><span class="chip" style="--d:1.5s">barks</span></div></div></div>
+<div class="p x" data-g="2.2"><div class="fl">After gathering enough data and going through enough mistakes, the model learns the probability of specific words being near each other.<svg class="dg" viewBox="0 -6 220 80" aria-hidden="true"><path pathLength="1" d="M40 40Q110 -20 180 40" stroke-width="3"/><text x="110" y="4" text-anchor="middle">87% likely near</text><text x="30" y="62" text-anchor="middle">dog</text><text x="190" y="62" text-anchor="middle">bark</text></svg></div></div>
+<div class="p x xb" data-g="2.2"><button class="orange ob" data-next="2.3" type="button">What is self-attention?</button></div>
+<div class="p x" data-g="2.3"><div class="fl">In the beginning, engineers had a problem: when machine reads the words one by one, it can’t really understand what words mean to each other. In a sentence with a subject, by the time it reads the verb it has already forgot what was the subject.</div></div>
+<div class="p x" data-g="2.3"><div class="fl">To solve this problem, engineers invented a method that implies model to scan all of the words in a sentence or text at once. That means that every word was related to every another word, and then these relationships are being compared to see the connections.</div></div>
+<div class="p x" data-g="2.3"><div class="fl">That ultimately meant that every other value that word has needed to be projected on every another value of another word.</div></div>
+<div class="p x xb" data-g="2.3"><button class="orange ob" data-next="2.4" type="button">See a real example</button></div>
+<div class="p x" data-g="2.4"><div class="fl"><form id="sf" autocomplete="off">Please write a sentence up to three words.<input class="xin" id="si" aria-label="Sentence of up to three words" placeholder="that cat walks" maxlength="60">(place to input only three words)<br><button class="go" type="submit">OK</button></form></div></div>
+<div class="p x xn" data-g="2.4">the sentence will be:<br>that cat walks , for example</div>
+<div class="p x" data-g="2.5"><div class="fl">As we know from above, each word is a token, and each token is a vector with relationship. Lets imagine each value within the vector as vm(n) where n = the number of word in the sentence and m = position in a row.</div></div>
+<div class="p x" data-g="2.5"><div class="fl">To make it simpler, lets make it 3d. That means that we have only 3 values for each word</div></div>
+<div class="p x xt" data-g="2.5"><div class="fl"><table class="tb" id="tv"></table></div></div>
+<div class="br"></div>
+<div class="p x" data-g="2.5"><div class="fl">To understand how the words related to each other, model applies the sets of the sentence to Q and K values. To make it simpler, lets say each of these only has 2 rows. Q stands for query and K stands for key.</div></div>
+<div class="p x xs" data-g="2.5"><div class="fl" style="padding:6px"><table class="tb"><tr><td>Q1(1)</td><td>Q2(1)</td></tr><tr><td>Q1(2)</td><td>Q2(2)</td></tr></table></div></div>
+<div class="p x xs" data-g="2.5"><div class="fl">matrix of Q</div></div>
+<div class="p x xs" data-g="2.5"><div class="fl" style="padding:6px"><table class="tb"><tr><td>K1(1)</td><td>K2(1)</td></tr><tr><td>K1(2)</td><td>K2(2)</td></tr></table></div></div>
+<div class="p x xs" data-g="2.5"><div class="fl">matrix of K</div></div>
+<div class="p x xb" data-g="2.5"><button class="orange ob" data-next="2.6" type="button">How does it apply?</button></div>
+<div class="p x" data-g="2.6"><div class="fl">Application means that it multiplies every value of the set to the row of Q and K. For example, vm(n) is going to be multiplied by mth column of Q. Same is going to be for K. The result is written in a new table. first for Q, where q means v × Q. Second for K where k = v × K</div></div>
+<div class="p x" data-g="2.6"><div class="fl">Therefore, v1(1) is going to be multiplied by 1st column of Q, and v2(1) is going to be multiplied by 2nd column of Q.<br>The process continues on.</div></div>
+<div class="p x xt" data-g="2.6"><div class="fl"><table class="tb" id="tq"></table></div></div>
+<div class="p x xt" data-g="2.6"><div class="fl"><table class="tb" id="tk2"></table></div></div>
+<div class="br"></div>
+<div class="p x" data-g="2.6"><div class="fl">Then, model takes values of q and k. Each q represent what the word is looking for, while each k represent what’s the word has to offer. k table is transposed (which simply means that its rewritten to be rolled upside down)</div></div>
+<div class="p x" data-g="2.6"><div class="fl">After that, it simply multiplies values of q by values of k, and merges them in the table.</div></div>
+<div class="p x xt" data-g="2.6"><div class="fl"><table class="tb" id="tkq"></table></div></div>
+<div class="br"></div>
+<div class="p x" data-g="2.6"><div class="fl">On the real scale, all of the diagonal values are going to be significantly bigger than other ones in the row. Words are naturally attracted to themselves, this helps not to lose the original meaning.</div></div>
+<div class="p x" data-g="2.6"><div class="fl">Although, if we look at the actual data closely. The second biggest value would suggest the connection between this word and the next/previous word.</div></div>
+</div>
+</div>
+<section class="lv" id="L3">
+<div class="hd"><span class="tag">Result</span><span class="sub">What the AI gets in the end</span></div>
+<div class="row" id="r3"></div>
+</section>
+</main>
+<div class="next" id="nav"><button class="nb" id="pv" type="button" hidden>← Back</button><button class="nb" id="nx" type="button">Next step →</button></div>
+<script src="js/app.js"></script>
+<div id="duck" aria-label="A 3D duck. Drag it around!"><canvas id="dcv"></canvas></div>
+<script src="js/duck.js"></script>
+</body>
+</html>
